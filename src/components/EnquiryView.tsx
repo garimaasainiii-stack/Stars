@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { CheckCircle2, Trash2, X } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Loader2, Trash2, X } from 'lucide-react';
 import { ENQUIRY_TRACKS, type EnquiryTrack } from '../data/archiveData';
 import { FaqSection } from './FaqSection';
 import { ENQUIRY_FAQS } from '../utils/seo';
@@ -12,9 +12,13 @@ interface LoggedEnquiry {
   email: string;
   brief: string;
   submittedAt: string;
+  deliveryStatus: 'sent' | 'local_only';
 }
 
 const STORAGE_KEY = 'beyond_earth_enquiries_v1';
+const FORMSPREE_ENDPOINT = (
+  import.meta.env.VITE_FORMSPREE_ENDPOINT || 'https://formspree.io/f/xwlbrqao'
+).trim();
 
 interface EnquiryViewProps {
   initialTrack?: EnquiryTrack;
@@ -45,6 +49,8 @@ export function EnquiryView({
   const [institution, setInstitution] = useState('');
   const [email, setEmail] = useState('');
   const [brief, setBrief] = useState(initialContext ?? '');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [lastSubmitted, setLastSubmitted] = useState<LoggedEnquiry | null>(null);
   const [savedEnquiries, setSavedEnquiries] = useState<LoggedEnquiry[]>(() =>
     loadSavedEnquiries()
@@ -58,21 +64,87 @@ export function EnquiryView({
     if (initialContext) setBrief(initialContext);
   }, [initialContext]);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
+    setSubmitError(null);
+    setLastSubmitted(null);
+
     const refNumber = String(1000 + Math.floor(Math.random() * 8999));
+    const refId = `BE-${refNumber}`;
+    const trimmedName = name.trim();
+    const trimmedInstitution = institution.trim();
+    const trimmedEmail = email.trim();
+    const trimmedBrief = brief.trim();
+
+    let deliveryStatus: 'sent' | 'local_only' = 'local_only';
+
+    if (FORMSPREE_ENDPOINT) {
+      setIsSubmitting(true);
+      try {
+        const response = await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            refId,
+            track: selectedTrack,
+            name: trimmedName,
+            institution: trimmedInstitution,
+            email: trimmedEmail,
+            _replyto: trimmedEmail,
+            _subject: `[BEYOND EARTH] ${selectedTrack} — ${trimmedInstitution} (${refId})`,
+            message: trimmedBrief,
+          }),
+        });
+
+        if (!response.ok) {
+          let errMsg = `Form submission failed (HTTP ${response.status}).`;
+          try {
+            const payload = (await response.json()) as {
+              error?: string;
+              errors?: { message?: string }[];
+            };
+            if (payload?.errors?.length && payload.errors[0]?.message) {
+              errMsg = payload.errors[0].message;
+            } else if (payload?.error) {
+              errMsg = payload.error;
+            }
+          } catch {
+            // Keep default message if response body is not JSON
+          }
+          setSubmitError(errMsg);
+          setIsSubmitting(false);
+          return;
+        }
+        deliveryStatus = 'sent';
+      } catch {
+        setSubmitError(
+          'Could not reach the email delivery service. Please check your connection and try again.'
+        );
+        setIsSubmitting(false);
+        return;
+      } finally {
+        setIsSubmitting(false);
+      }
+    }
+
     const entry: LoggedEnquiry = {
-      refId: `BE-${refNumber}`,
+      refId,
       track: selectedTrack,
-      name: name.trim(),
-      institution: institution.trim(),
-      email: email.trim(),
-      brief: brief.trim(),
+      name: trimmedName,
+      institution: trimmedInstitution,
+      email: trimmedEmail,
+      brief: trimmedBrief,
       submittedAt: new Date().toLocaleDateString('en-US', {
         month: 'short',
         day: 'numeric',
         year: 'numeric',
       }),
+      deliveryStatus,
     };
 
     const updated = [entry, ...savedEnquiries].slice(0, 6);
@@ -197,6 +269,7 @@ export function EnquiryView({
                 </span>
                 <input
                   type="text"
+                  name="name"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -211,6 +284,7 @@ export function EnquiryView({
                 </span>
                 <input
                   type="text"
+                  name="institution"
                   required
                   value={institution}
                   onChange={(e) => setInstitution(e.target.value)}
@@ -226,6 +300,7 @@ export function EnquiryView({
               </span>
               <input
                 type="email"
+                name="email"
                 required
                 inputMode="email"
                 value={email}
@@ -240,6 +315,7 @@ export function EnquiryView({
                 Project or enquiry brief
               </span>
               <textarea
+                name="message"
                 rows={4}
                 required
                 value={brief}
@@ -255,13 +331,27 @@ export function EnquiryView({
               </span>
               <button
                 type="submit"
-                className="inline-flex items-center justify-center px-6 py-2.5 bg-primary text-on-primary rounded-sm border border-primary font-label text-[13px] font-semibold tracking-[0.04em] hover:bg-primary-container hover:border-primary-container hover:text-on-surface transition-colors whitespace-nowrap shrink-0"
+                disabled={isSubmitting}
+                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-primary text-on-primary rounded-sm border border-primary font-label text-[13px] font-semibold tracking-[0.04em] hover:bg-primary-container hover:border-primary-container hover:text-on-surface transition-colors whitespace-nowrap shrink-0 disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                Send Partnership Enquiry
+                {isSubmitting && (
+                  <Loader2 className="w-4 h-4 animate-spin shrink-0" aria-hidden="true" />
+                )}
+                <span>{isSubmitting ? 'Sending Enquiry…' : 'Send Partnership Enquiry'}</span>
               </button>
             </div>
 
-            {lastSubmitted && (
+            {submitError && (
+              <div
+                role="alert"
+                className="bg-error-container text-on-error-container border border-error rounded-sm p-4 flex items-start gap-3"
+              >
+                <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
+                <span className="font-body text-[14px] leading-[20px]">{submitError}</span>
+              </div>
+            )}
+
+            {lastSubmitted && lastSubmitted.deliveryStatus === 'sent' && (
               <div
                 role="status"
                 className="bg-secondary-container text-on-secondary-container border border-secondary rounded-sm p-4 flex items-start gap-3"
@@ -269,9 +359,26 @@ export function EnquiryView({
                 <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="flex flex-col gap-0.5">
                   <span className="font-body text-[15px]">
-                    Enquiry logged (<span className="font-mono text-[13px]">{lastSubmitted.refId}</span>). Our curatorial desk will follow up within 2 business days.
+                    Enquiry sent (<span className="font-mono text-[13px]">{lastSubmitted.refId}</span>). Our curatorial desk will follow up within 2 business days.
                   </span>
                   <span className="font-mono text-[11px] uppercase tracking-[0.05em] opacity-85">
+                    {lastSubmitted.track} · {lastSubmitted.institution}
+                  </span>
+                </div>
+              </div>
+            )}
+
+            {lastSubmitted && lastSubmitted.deliveryStatus === 'local_only' && (
+              <div
+                role="status"
+                className="bg-surface-container-low text-on-surface border border-outline rounded-sm p-4 flex items-start gap-3"
+              >
+                <AlertCircle className="w-5 h-5 text-secondary shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="flex flex-col gap-0.5">
+                  <span className="font-body text-[14px] leading-[20px]">
+                    Enquiry saved locally (<span className="font-mono text-[13px]">{lastSubmitted.refId}</span>). Email delivery is pending Formspree endpoint setup via <code className="font-mono text-[12px] text-primary">VITE_FORMSPREE_ENDPOINT</code>.
+                  </span>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.05em] text-on-surface-variant">
                     {lastSubmitted.track} · {lastSubmitted.institution}
                   </span>
                 </div>
@@ -308,6 +415,7 @@ export function EnquiryView({
                     </div>
                     <span className="font-mono text-[11px] uppercase text-secondary">
                       {item.track}
+                      {item.deliveryStatus === 'sent' ? ' · EMAILED' : ' · SAVED LOCALLY'}
                     </span>
                     <p className="font-body text-[13px] text-on-surface-variant line-clamp-2">
                       {item.brief}

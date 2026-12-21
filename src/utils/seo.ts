@@ -76,9 +76,9 @@ export const ENQUIRY_FAQS: FaqItem[] = [
       'The academic, institutional, and media partnership desks respond within 2 business days.',
   },
   {
-    question: 'Where are submitted enquiries stored in this web application?',
+    question: 'How are submitted enquiries delivered and tracked?',
     answer:
-      'Submitted enquiries generate a confirmation reference ID and are logged locally in your browser storage so you can review your recent brief history during future visits.',
+      'Enquiries are submitted via Formspree to the BEYOND EARTH curatorial inbox and assigned a reference ID logged locally in your browser so you can review your recent submissions.',
   },
 ];
 
