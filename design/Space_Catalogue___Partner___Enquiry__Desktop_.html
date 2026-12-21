@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEYOND EARTH — Partner &amp; Enquiry Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4ef5802914b3ed8f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#22D3EE',
+        'on-primary': '#042F3B',
+        'primary-container': '#0891B2',
+        'on-primary-container': '#1E1E1E',
+        'secondary': '#A78BFA',
+        'on-secondary': '#1E1B4B',
+        'secondary-container': '#4C1D95',
+        'on-secondary-container': '#EDE9FE',
+        'tertiary': '#38BDF8',
+        'on-tertiary': '#082F49',
+        'tertiary-container': '#0369A1',
+        'on-tertiary-container': '#E0F2FE',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FEE2E2',
+        'background': '#05070E',
+        'on-background': '#F1F5F9',
+        'surface': '#05070E',
+        'surface-dim': '#03050A',
+        'surface-bright': '#1E2942',
+        'surface-container-lowest': '#0B101D',
+        'surface-container-low': '#101729',
+        'surface-container': '#162038',
+        'surface-container-high': '#1E2942',
+        'surface-container-highest': '#273554',
+        'on-surface': '#F1F5F9',
+        'surface-variant': '#1E293B',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#475569',
+        'outline-variant': '#1E293B',
+        'inverse-surface': '#F1F5F9',
+        'inverse-on-surface': '#0B101D',
+        'inverse-primary': '#0891B2',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.04em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.06em', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.02em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Sticky Observatory Header (Verbatim App Shell) -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">orbit</span>
+        <div class="flex flex-col">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-tight leading-none">BEYOND EARTH</span>
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">Archive &amp; Discovery Hub</span>
+        </div>
+      </div>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xl">
+        <a href="../space-catalogue-desktop/SpaceCatalogueDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change py-1">
+          <span data-design-text-token="label-lg">Catalogue</span>
+        </a>
+        <a href="../catalogue-research-desktop/CatalogueResearchDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change py-1">
+          <span data-design-text-token="label-lg">Research</span>
+        </a>
+        <a href="../catalogue-media-desktop/CatalogueMediaDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change py-1">
+          <span data-design-text-token="label-lg">Watch &amp; Listen</span>
+        </a>
+        <a href="CatalogueEnquiryDesktop.html" class="font-label text-label-lg text-primary border-b-2 border-primary py-1">
+          <span data-design-text-token="label-lg">Enquiry</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#enquiry-form" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-primary text-on-primary rounded-sm border border-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_downward</span>
+          <span data-design-text-token="label-lg">Partner &amp; Enquire</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-12 gap-gutter-xl items-start">
+      <div class="col-span-5 flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-primary uppercase">DIRECT CONVERSION DESK</span>
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface text-balance">Partner &amp; Enquiry Hub</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Instead of checkout or paywalls, every discovery journey on BEYOND EARTH leads here—connecting educators, researchers, broadcasters, and sponsors directly with our team.
+          </p>
+        </div>
+
+        <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-secondary uppercase">RESPONSE SLA</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Academic, institutional, and media partnership desks respond within 2 business days.</p>
+        </div>
+
+        <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-primary uppercase">ACTIVE TRACKS</span>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface-variant">
+            <li>• Educational Partnerships &amp; Curriculum Kits</li>
+            <li>• Research Collaborations &amp; Telemetry Datasets</li>
+            <li>• Media, Documentary &amp; Podcast Syndication</li>
+            <li>• Advertising, Sponsorships &amp; Events</li>
+          </ul>
+        </div>
+      </div>
+
+      <form id="enquiry-form" onsubmit="submitEnquiry(event)" class="col-span-7 bg-surface-container-lowest border border-outline rounded p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Select enquiry track</span>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" onclick="selectTrack(&#39;Educational Partnerships&#39;, this)" class="track-btn text-left px-gutter-md py-gutter-sm bg-primary text-on-primary border border-primary rounded-sm font-label text-label-lg transition-colors duration-state-change">Educational Partnerships</button>
+            <button type="button" onclick="selectTrack(&#39;Research Collaborations&#39;, this)" class="track-btn text-left px-gutter-md py-gutter-sm bg-surface-container-low text-on-surface border border-outline-variant rounded-sm font-label text-label-lg hover:border-outline transition-colors duration-state-change">Research Collaborations</button>
+            <button type="button" onclick="selectTrack(&#39;Media &amp; Content Partnerships&#39;, this)" class="track-btn text-left px-gutter-md py-gutter-sm bg-surface-container-low text-on-surface border border-outline-variant rounded-sm font-label text-label-lg hover:border-outline transition-colors duration-state-change">Media &amp; Content</button>
+            <button type="button" onclick="selectTrack(&#39;Advertising &amp; Sponsorships&#39;, this)" class="track-btn text-left px-gutter-md py-gutter-sm bg-surface-container-low text-on-surface border border-outline-variant rounded-sm font-label text-label-lg hover:border-outline transition-colors duration-state-change">Advertising &amp; Sponsors</button>
+            <button type="button" onclick="selectTrack(&#39;Events &amp; Webinars&#39;, this)" class="track-btn text-left px-gutter-md py-gutter-sm bg-surface-container-low text-on-surface border border-outline-variant rounded-sm font-label text-label-lg hover:border-outline transition-colors duration-state-change">Events &amp; Webinars</button>
+            <button type="button" onclick="selectTrack(&#39;General Enquiries&#39;, this)" class="track-btn text-left px-gutter-md py-gutter-sm bg-surface-container-low text-on-surface border border-outline-variant rounded-sm font-label text-label-lg hover:border-outline transition-colors duration-state-change">General Enquiries</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Your name</span>
+            <input type="text" required placeholder="Dr. Elena Vance" class="w-full px-gutter-md py-gutter-sm bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant border border-outline rounded-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Institution or organization</span>
+            <input type="text" required placeholder="Royal Observatory Greenwich" class="w-full px-gutter-md py-gutter-sm bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant border border-outline rounded-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Work email</span>
+          <input type="email" required placeholder="curatorial@observatory.org" inputmode="email" class="w-full px-gutter-md py-gutter-sm bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant border border-outline rounded-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Project or enquiry brief</span>
+          <textarea rows="4" required placeholder="Share your curriculum scope, research dataset request, screening date, or sponsorship goals..." class="w-full px-gutter-md py-gutter-sm bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant border border-outline rounded-sm font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+        </label>
+
+        <div class="flex items-center justify-between gap-gutter-md">
+          <span id="selected-track-label" data-design-text-token="label-sm" class="font-mono text-label-sm text-secondary uppercase">ROUTING TO: EDUCATIONAL PARTNERSHIPS</span>
+          <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-primary text-on-primary rounded-sm border border-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Send Partnership Enquiry</span>
+          </button>
+        </div>
+
+        <div id="enquiry-success" hidden class="bg-secondary-container text-on-secondary-container border border-secondary rounded-sm p-gutter-md flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md">Enquiry logged. Our curatorial desk will follow up within 2 business days.</span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Observatory Footer (Verbatim App Shell) -->
+  <footer class="bg-surface-container-low border-t border-outline-variant py-gutter-lg">
+    <div class="max-w-7xl mx-auto px-page-margin flex items-center justify-between gap-gutter-md">
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">BEYOND EARTH — Explore the Universe, Discover the Unknown</span>
+      <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant uppercase">CATALOGUE · RESEARCH · MEDIA · ENQUIRY</span>
+    </div>
+  </footer>
+
+  <script>
+    function selectTrack(trackName, btn) {
+      var btns = document.querySelectorAll('.track-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+        btns[i].classList.add('bg-surface-container-low', 'text-on-surface', 'border-outline-variant');
+      }
+      if (btn) {
+        btn.classList.remove('bg-surface-container-low', 'text-on-surface', 'border-outline-variant');
+        btn.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+      }
+      document.getElementById('selected-track-label').textContent = 'ROUTING TO: ' + trackName.toUpperCase();
+    }
+
+    function submitEnquiry(e) {
+      e.preventDefault();
+      document.getElementById('enquiry-success').removeAttribute('hidden');
+    }
+  </script>
+
+
+</body></html>

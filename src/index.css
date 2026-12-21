@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Color Palette — Exact Stitch BEYOND EARTH Tokens */
+  --color-primary: #22d3ee;
+  --color-on-primary: #042f3b;
+  --color-primary-container: #0891b2;
+  --color-on-primary-container: #e0f2fe;
+
+  --color-secondary: #a78bfa;
+  --color-on-secondary: #1e1b4b;
+  --color-secondary-container: #4c1d95;
+  --color-on-secondary-container: #ede9fe;
+
+  --color-tertiary: #38bdf8;
+  --color-on-tertiary: #082f49;
+  --color-tertiary-container: #0369a1;
+  --color-on-tertiary-container: #e0f2fe;
+
+  --color-error: #f87171;
+  --color-on-error: #450a0a;
+  --color-error-container: #7f1d1d;
+  --color-on-error-container: #fee2e2;
+
+  --color-background: #05070e;
+  --color-on-background: #f1f5f9;
+  --color-surface: #05070e;
+  --color-surface-dim: #03050a;
+  --color-surface-bright: #1e2942;
+  --color-surface-container-lowest: #0b101d;
+  --color-surface-container-low: #101729;
+  --color-surface-container: #162038;
+  --color-surface-container-high: #1e2942;
+  --color-surface-container-highest: #273554;
+
+  --color-on-surface: #f1f5f9;
+  --color-surface-variant: #1e293b;
+  --color-on-surface-variant: #94a3b8;
+  --color-outline: #475569;
+  --color-outline-variant: #1e293b;
+  --color-inverse-surface: #f1f5f9;
+  --color-inverse-on-surface: #0b101d;
+  --color-inverse-primary: #0891b2;
+
+  /* Typography */
+  --font-display: "Space Grotesk", sans-serif;
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-body: "PT Sans", sans-serif;
+  --font-label: "Space Grotesk", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  /* Radius Scale */
+  --radius-sm: 6px;
+  --radius-DEFAULT: 12px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Spacing Shortcuts */
+  --spacing-section: 56px;
+  --spacing-page-margin: 24px;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #05070e;
+    color: #f1f5f9;
+    color-scheme: dark;
+  }
+
+  ::selection {
+    background-color: rgba(34, 211, 238, 0.25);
+    color: #f1f5f9;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom subtle range scrubber for audio player */
+input[type="range"].audio-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: #1e293b;
+  outline: none;
+}
+
+input[type="range"].audio-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #22d3ee;
+  border: 2px solid #042f3b;
+  cursor: pointer;
+}
+
+input[type="range"].audio-scrubber::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #22d3ee;
+  border: 2px solid #042f3b;
+  cursor: pointer;
+}

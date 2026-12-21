@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEYOND EARTH — Original Research &amp; Articles</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4ef5802914b3ed8f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#22D3EE',
+        'on-primary': '#042F3B',
+        'primary-container': '#0891B2',
+        'on-primary-container': '#1E1E1E',
+        'secondary': '#A78BFA',
+        'on-secondary': '#1E1B4B',
+        'secondary-container': '#4C1D95',
+        'on-secondary-container': '#EDE9FE',
+        'tertiary': '#38BDF8',
+        'on-tertiary': '#082F49',
+        'tertiary-container': '#0369A1',
+        'on-tertiary-container': '#E0F2FE',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FEE2E2',
+        'background': '#05070E',
+        'on-background': '#F1F5F9',
+        'surface': '#05070E',
+        'surface-dim': '#03050A',
+        'surface-bright': '#1E2942',
+        'surface-container-lowest': '#0B101D',
+        'surface-container-low': '#101729',
+        'surface-container': '#162038',
+        'surface-container-high': '#1E2942',
+        'surface-container-highest': '#273554',
+        'on-surface': '#F1F5F9',
+        'surface-variant': '#1E293B',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#475569',
+        'outline-variant': '#1E293B',
+        'inverse-surface': '#F1F5F9',
+        'inverse-on-surface': '#0B101D',
+        'inverse-primary': '#0891B2',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.04em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.06em', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.02em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      overflow: hidden;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Shared Cosmic Navigation -->
+  <header class="sticky top-0 z-40 bg-surface/95 border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../beyond-earth-website-desktop/BeyondEarthWebsiteDesktop.html" class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">orbit</span>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-tight">BEYOND EARTH</span>
+      </a>
+
+      <nav aria-label="Primary website navigation" class="flex items-center gap-gutter-xs">
+        <a href="../beyond-earth-website-desktop/BeyondEarthWebsiteDesktop.html" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface">HOME</a>
+        <a href="../space-catalogue-desktop/SpaceCatalogueDesktop.html" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface">CATALOGUE</a>
+        <a href="#monograph-reader" class="px-gutter-md py-gutter-xs rounded-full border border-primary bg-surface-container-low font-label text-label-lg text-primary">RESEARCH</a>
+        <a href="../media-hub-desktop/MediaHubDesktop.html" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface">WATCH &amp; LISTEN</a>
+        <a href="../celestial-detail-desktop/CelestialDetailDesktop.html" class="px-gutter-sm py-gutter-xs rounded-full font-label text-label-lg text-on-surface-variant hover:text-on-surface">DOSSIERS</a>
+      </nav>
+
+      <a href="../enquiry-hub-desktop/EnquiryHubDesktop.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors">
+        <span data-design-text-token="label-lg">ENQUIRE NOW</span>
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Research Header -->
+    <section class="max-w-7xl mx-auto px-page-margin pt-gutter-xl pb-gutter-lg border-b border-outline-variant">
+      <div class="grid grid-cols-12 gap-gutter-xl items-end">
+        <div class="col-span-8 flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm text-secondary uppercase">ORIGINAL EDITORIAL MONOGRAPHS · PEER-REVIEWED</span>
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface text-balance">Research &amp; Space Dispatches</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            Three flagship long-form research articles exploring black hole physics, astrobiology, and the future of Mars exploration—paired with citation kits and curriculum licensing.
+          </p>
+        </div>
+        <div class="col-span-4 bg-surface-container-lowest border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-mono text-label-sm text-primary uppercase">ACADEMIC ACCESS</span>
+          <p class="font-body text-body-sm text-on-surface-variant">Universities and educators can request full datasets and speaker briefings.</p>
+          <a href="../enquiry-hub-desktop/EnquiryHubDesktop.html" class="font-label text-label-lg text-primary hover:underline mt-1">Open Research Desk →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Monograph Selector + Reader -->
+    <section id="monograph-reader" class="max-w-7xl mx-auto px-page-margin py-section grid grid-cols-12 gap-gutter-xl items-start">
+      <!-- Left Article Index -->
+      <aside class="col-span-4 flex flex-col gap-gutter-md sticky top-24">
+        <button type="button" onclick="selectArticle(0, this)" class="article-tab text-left bg-surface-container-low border border-primary rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-mono text-label-sm text-primary uppercase">MONOGRAPH 01 · 18 MIN READ</span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Mysteries of Black Holes</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">Event horizons, Hawking radiation, and interferometric imaging.</p>
+        </button>
+
+        <button type="button" onclick="selectArticle(1, this)" class="article-tab text-left bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs hover:border-outline">
+          <span class="font-mono text-label-sm text-secondary uppercase">MONOGRAPH 02 · 15 MIN READ</span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Possibility of Extraterrestrial Life</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">Atmospheric biosignatures on TRAPPIST-1e and Europa.</p>
+        </button>
+
+        <button type="button" onclick="selectArticle(2, this)" class="article-tab text-left bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs hover:border-outline">
+          <span class="font-mono text-label-sm text-tertiary uppercase">MONOGRAPH 03 · 14 MIN READ</span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Future of Mars Exploration</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">In-situ resource utilization, sample return, and habitats.</p>
+        </button>
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <span class="font-mono text-label-sm text-on-surface-variant uppercase">BRIEFING &amp; CITATION</span>
+          <p class="font-body text-body-sm text-on-surface-variant">Need high-res figures or classroom PDF packs?</p>
+          <a href="../enquiry-hub-desktop/EnquiryHubDesktop.html" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm bg-primary text-on-primary rounded-full font-label text-label-lg hover:bg-primary-container">Request Research Kit</a>
+        </div>
+      </aside>
+
+      <!-- Right Article Content -->
+      <article class="col-span-8 bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+        <img id="art-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDttqrTCiyE_UDS_c8ZUSMhwnbVhqKcL4H24EQasD964f4NdL8GjzKddUbrJa1QDJHheAPeI5DRWYxIe30Dx2EuBmCCtcbRwyEhdDEKRUe3BCrRbD_XsXFY0iXFNnNGbc_fl8c20R-yrFK2uRk_cxZRBiwMVRUQp1S-zO1jTKuRvtj-RvxQQhIKTfdMHTUx0xQqjdbzn6sYv2sDe2ibLmWtV9TFf-gjBkpRdsdhtpbPPihIOpGq8D54lVRs-uPy" alt="Black hole accretion disk" class="w-full h-80 object-cover border-b border-outline-variant" data-stitch-original-src="391ea15c70ae021b===../../images/specimen_black_hole.jpg">
+        <div class="p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-md">
+            <span id="art-tag" class="font-mono text-label-sm text-primary uppercase">ASTROPHYSICS MONOGRAPH · DR. ELENA VANCE</span>
+            <span id="art-date" class="font-mono text-label-sm text-on-surface-variant uppercase">PUBLISHED DEC 2026</span>
+          </div>
+
+          <h2 id="art-title" class="font-headline text-headline-lg text-on-surface text-balance">Mysteries of Black Holes: Event Horizons &amp; Quantum Information</h2>
+
+          <p id="art-lead" class="font-body text-body-lg text-on-surface text-pretty">
+            Supermassive black holes like Sagittarius A* and M87* represent the most extreme gravitational laboratories in the known universe—regions where general relativity and quantum mechanics collide.
+          </p>
+
+          <div class="grid grid-cols-3 gap-gutter-md bg-surface-container-low border border-outline-variant rounded p-gutter-md">
+            <div>
+              <span class="font-mono text-label-sm text-on-surface-variant uppercase block">PRIMARY TARGET</span>
+              <span id="art-m1" class="font-mono text-mono-md text-primary tabular-nums">Sagittarius A*</span>
+            </div>
+            <div>
+              <span class="font-mono text-label-sm text-on-surface-variant uppercase block">KEY INSTRUMENT</span>
+              <span id="art-m2" class="font-mono text-mono-md text-on-surface">EHT VLBI Array</span>
+            </div>
+            <div>
+              <span class="font-mono text-label-sm text-on-surface-variant uppercase block">MASS SCALE</span>
+              <span id="art-m3" class="font-mono text-mono-md text-on-surface tabular-nums">4.15M M☉</span>
+            </div>
+          </div>
+
+          <div id="art-body" class="flex flex-col gap-gutter-md font-body text-body-md text-on-surface-variant leading-relaxed">
+            <p>
+              By linking radio observatories across continents into an Earth-sized virtual telescope, astrophysicists resolved the glowing plasma ring orbiting Sagittarius A* at 26,670 light-years away. Polarized light measurements reveal coherent magnetic fields threading the accretion flow, driving relativistic jets outward across thousands of light-years.
+            </p>
+            <p>
+              At the theoretical boundary—the event horizon—escape velocity exceeds the speed of light. Yet Stephen Hawking demonstrated that quantum vacuum fluctuations near the horizon cause black holes to slowly radiate thermal energy, raising the enduring information paradox now probed through gravitational-wave interferometry.
+            </p>
+          </div>
+
+          <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+            <a href="../celestial-detail-desktop/CelestialDetailDesktop.html" class="font-label text-label-lg text-secondary hover:underline">Inspect Related Specimen Dossier →</a>
+            <a href="../enquiry-hub-desktop/EnquiryHubDesktop.html" class="px-gutter-lg py-gutter-sm bg-primary text-on-primary rounded-full font-label text-label-lg hover:bg-primary-container">Enquire on Academic Licensing</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="bg-surface-container-lowest border-t border-outline-variant py-gutter-lg">
+    <div class="max-w-7xl mx-auto px-page-margin flex items-center justify-between">
+      <span class="font-body text-body-sm text-on-surface-variant">BEYOND EARTH — Explore the Universe, Discover the Unknown</span>
+      <span class="font-mono text-label-sm text-on-surface-variant uppercase">CATALOGUE · RESEARCH · MEDIA · ENQUIRY</span>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="391ea15c70ae021b===../../images/specimen_black_hole.jpg|||f63a336eaa230c91===../../images/specimen_exoplanet.jpg|||a37a274c14cedc98===../../images/specimen_mars.jpg">
+    var articles = [
+      {
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDttqrTCiyE_UDS_c8ZUSMhwnbVhqKcL4H24EQasD964f4NdL8GjzKddUbrJa1QDJHheAPeI5DRWYxIe30Dx2EuBmCCtcbRwyEhdDEKRUe3BCrRbD_XsXFY0iXFNnNGbc_fl8c20R-yrFK2uRk_cxZRBiwMVRUQp1S-zO1jTKuRvtj-RvxQQhIKTfdMHTUx0xQqjdbzn6sYv2sDe2ibLmWtV9TFf-gjBkpRdsdhtpbPPihIOpGq8D54lVRs-uPy',
+        tag: 'ASTROPHYSICS MONOGRAPH · DR. ELENA VANCE',
+        date: 'PUBLISHED DEC 2026',
+        title: 'Mysteries of Black Holes: Event Horizons & Quantum Information',
+        lead: 'Supermassive black holes like Sagittarius A* and M87* represent the most extreme gravitational laboratories in the known universe—regions where general relativity and quantum mechanics collide.',
+        m1: 'Sagittarius A*',
+        m2: 'EHT VLBI Array',
+        m3: '4.15M M☉',
+        p1: 'By linking radio observatories across continents into an Earth-sized virtual telescope, astrophysicists resolved the glowing plasma ring orbiting Sagittarius A* at 26,670 light-years away. Polarized light measurements reveal coherent magnetic fields threading the accretion flow.',
+        p2: 'At the event horizon, escape velocity exceeds the speed of light. Yet quantum vacuum fluctuations near the horizon cause black holes to slowly radiate thermal energy, raising the enduring information paradox now probed through gravitational-wave interferometry.'
+      },
+      {
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAwVoQsvZP-DN4bY-zJ4Aj6paWGrzuB7bueyFF2AYMucdd9BvQgwpnZ84dFsVNY3XuvJdsv7jwgByZT0mQwUoMfmYTNczCf3tCqed7REA2gv7o6V9GmhDYm1cpGw5qYLnGnlPaJDvsKWWzmUtHWlk3WqLSOwyKNhTltUIZ7QKVuTJJj8OXd9Uq6MfiYEsWZ3a59K3F4Bgwbik9IJWO2vtq5KIp8h4i1rSQcVFiph4URmAZMZf1zcqzBkmRSbQ',
+        tag: 'ASTROBIOLOGY MONOGRAPH · DR. MARCUS CHEN',
+        date: 'PUBLISHED NOV 2026',
+        title: 'The Possibility of Extraterrestrial Life Beyond Earth',
+        lead: 'From subsurface saltwater oceans on Europa to temperate rocky worlds orbiting red dwarf stars, modern spectroscopy is transforming the search for life from speculation into empirical atmospheric science.',
+        m1: 'TRAPPIST-1e / Europa',
+        m2: 'JWST NIRSpec',
+        m3: '40.7 ly / 5.20 AU',
+        p1: 'Transmission spectroscopy measures starlight filtering through an exoplanet atmosphere during transit. Detecting simultaneous disequilibrium gases—such as oxygen alongside methane or carbon dioxide—provides a compelling planetary biosignature.',
+        p2: 'Closer to home, tidal flexing inside Jupiter moon Europa sustains a global liquid ocean beneath kilometers of fractured water ice, where hydrothermal vents could power chemosynthetic ecosystems independent of sunlight.'
+      },
+      {
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCsAapwx5XfpU5YCQqCnKsxuk_a5cBI3IQvy22RKedSz6C2okcL5oA0tDtEaUl1DSJL6amXSWWCqycgJlbgRK0xpuURQlniqdjkvSJv0TMRBBoUil3fyhS2oytWT5GTjYcul-OzgclXbr3jvqWbNr9-rRRwfucBTBq1bK_oaXz1AcSjqLSUuoP7OJ0eFfH0qfMGxFOlCptHQyrYfuK_h8hyNydhwG9iHnGjp3s1tKwuasKUOMaAA8Y7',
+        tag: 'PLANETARY SCIENCE MONOGRAPH · DR. SARAH OKAFOR',
+        date: 'PUBLISHED OCT 2026',
+        title: 'The Future of Mars Exploration & Sustained Habitats',
+        lead: 'Robotic precursors in Jezero Crater are laying the groundwork for crewed Martian expeditions powered by in-situ oxygen generation, nuclear surface power, and closed-loop life support.',
+        m1: 'Jezero Crater',
+        m2: 'Perseverance / MOXIE',
+        m3: '1.52 AU',
+        p1: 'NASA MOXIE experiment demonstrated that carbon dioxide in the thin Martian atmosphere can be electrochemically converted into breathable oxygen and rocket oxidizer, reducing launch mass from Earth by an order of magnitude.',
+        p2: 'With orbital transfer windows opening every 26 months, upcoming architectures pair nuclear thermal propulsion with subsurface ice mining to establish permanent research outposts.'
+      }
+    ];
+
+    function selectArticle(idx, btn) {
+      document.querySelectorAll('.article-tab').forEach(function(t) {
+        t.classList.remove('border-primary', 'bg-surface-container-low');
+        t.classList.add('border-outline-variant', 'bg-surface-container-lowest');
+      });
+      btn.classList.remove('border-outline-variant', 'bg-surface-container-lowest');
+      btn.classList.add('border-primary', 'bg-surface-container-low');
+
+      var a = articles[idx];
+      document.getElementById('art-img').src = a.img;
+      document.getElementById('art-tag').textContent = a.tag;
+      document.getElementById('art-date').textContent = a.date;
+      document.getElementById('art-title').textContent = a.title;
+      document.getElementById('art-lead').textContent = a.lead;
+      document.getElementById('art-m1').textContent = a.m1;
+      document.getElementById('art-m2').textContent = a.m2;
+      document.getElementById('art-m3').textContent = a.m3;
+      var ps = document.getElementById('art-body').querySelectorAll('p');
+      ps[0].textContent = a.p1;
+      ps[1].textContent = a.p2;
+    }
+  </script>
+
+
+</body></html>
